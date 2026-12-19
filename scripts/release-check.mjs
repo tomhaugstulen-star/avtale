@@ -21,12 +21,14 @@ const lockRoot = lock.packages?.[''];
 requireCondition(pkg.version === app.version, 'package.json og app.json må ha samme versjon.');
 requireCondition(lockRoot?.version === pkg.version, 'package-lock.json må oppdateres etter versjonsendringen.');
 requireCondition(
-  lockRoot?.dependencies?.['expo-secure-store'] === pkg.dependencies?.['expo-secure-store'],
-  'package-lock.json mangler riktig expo-secure-store-avhengighet. Kjør npx expo install expo-secure-store.',
+  JSON.stringify(lockRoot?.dependencies) === JSON.stringify(pkg.dependencies),
+  'package-lock.json må samsvare med package.json.',
 );
-requireCondition(app.ios?.bundleIdentifier === 'no.haugstulen.avtale', 'Uventet iOS bundleIdentifier.');
+requireCondition(app.ios?.bundleIdentifier === 'no.haugstulen.avtale.privat', 'Uventet iOS bundleIdentifier.');
 requireCondition(/^\d+$/.test(app.ios?.buildNumber ?? ''), 'ios.buildNumber må være et heltall som tekst.');
-requireCondition(app.plugins?.includes('expo-secure-store'), 'expo-secure-store mangler i app.json plugins.');
+requireCondition(app.scheme === 'avtale-privat', 'Uventet URL-skjema.');
+requireCondition(app.slug === 'avtale-privat', 'Uventet Expo slug.');
+requireCondition(app.extra?.eas?.projectId !== '94aa3e33-3262-46f1-9021-17582be7d5ae', 'Den opprinnelige appens EAS-prosjekt må ikke gjenbrukes.');
 requireCondition(Boolean(eas.build?.production), 'Production-profil mangler i eas.json.');
 requireCondition(eas.build?.production?.distribution === 'store', 'Production-profilen må bruke distribution: store.');
 requireCondition(eas.build?.production?.autoIncrement === true, 'Production-profilen må ha autoIncrement aktivert.');
@@ -69,4 +71,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Produksjonskontrollen besto. Appen er klar for EAS production build.');
+console.log('Konfigurasjonskontrollen besto. EAS-oppsett og iPhone-test kreves før distribusjon.');

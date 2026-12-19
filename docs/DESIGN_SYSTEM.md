@@ -2,7 +2,7 @@
 
 Designet bygger på de to referansebildene som er valgt i samtalen:
 
-1. Startskjerm med rolig morgen-/soloppgangsfølelse, to kort: **Privat** og **En Ny Dag**.
+1. Startskjerm med rolig morgen-/soloppgangsfølelse, ett kort: **Privat**.
 2. Kalender- og avtaleskjerm med stor tekst, lyse flater, lilla hovedfarge, grønn lagreknapp og myke kort.
 
 ## Visuell retning
@@ -25,7 +25,6 @@ Appen skal føles:
 | Hovedbakgrunn | Varm hvit | `#FBFAF7` |
 | Kortbakgrunn | Hvit | `#FFFFFF` |
 | Sekundær bakgrunn | Lys lavendel | `#F3EEFF` |
-| Arbeidsbakgrunn | Lys grønn | `#EEF8F2` |
 | Tekst primær | Mørk blå/sort | `#10172F` |
 | Tekst sekundær | Gråblå | `#6B7280` |
 
@@ -35,7 +34,6 @@ Appen skal føles:
 |---|---:|---:|
 | Primærknapp / valgt dato | Lilla | `#6D4BEF` |
 | Privat | Lilla | `#7B5CE1` |
-| En Ny Dag | Grønn | `#59A37F` |
 | Lagre | Grønn | `#2FB98E` |
 | Snakk | Lys blå | `#EAF3FF` |
 | Varsel | Varm gul | `#FFF3D8` |
@@ -77,13 +75,11 @@ Komponenter:
 1. Statusfelt.
 2. Sol-ikon eller enkel illustrasjon.
 3. Stor hilsen: «God morgen!»
-4. Undertittel: «Hvilken kalender vil du se i dag?»
-5. To store kort:
-   - **Privat**
-   - **En Ny Dag**
+4. Undertittel: «Dine private avtaler»
+5. Ett stort Privat-kort.
 6. Diskré personverntekst nederst.
 
-Kortene skal være store nok til enkel trykking, men visuelt rolige.
+Kortet skal være store nok til enkel trykking, men visuelt rolige.
 
 ### Kalender
 
@@ -116,7 +112,6 @@ Komponenter:
 Bruk få og tydelige ikoner:
 
 - person: Privat
-- koffert: En Ny Dag
 - kalender: dato
 - klokke: klokkeslett
 - mikrofon: tale

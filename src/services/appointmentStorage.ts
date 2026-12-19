@@ -9,14 +9,14 @@ import {
 const STORAGE_KEY = 'privateAppointments';
 
 async function saveAppointments(items: Appointment[]) {
-  const normalized = normalizeAppointments(items, 'private');
+  const normalized = normalizeAppointments(items);
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
 }
 
 export async function getAppointments(): Promise<Appointment[]> {
   try {
     const value = await AsyncStorage.getItem(STORAGE_KEY);
-    return value ? parseStoredAppointments(value, 'private') : [];
+    return value ? parseStoredAppointments(value) : [];
   } catch (error) {
     console.error('Kunne ikke lese avtaler', error);
     throw new Error('Kunne ikke lese lagrede avtaler.');

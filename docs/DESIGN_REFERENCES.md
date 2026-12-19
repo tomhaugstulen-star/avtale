@@ -9,16 +9,14 @@ Beskrivelse:
 - rolig morgenstemning
 - varm bakgrunn
 - stor tekst: «God morgen!»
-- undertittel: «Hvilken kalender vil du se i dag?»
-- to store valgkort:
-  - **Privat**
-  - **En Ny Dag**
+- undertittel: «Dine private avtaler»
+- ett stort valgkort: **Privat**
 - diskret personverntekst nederst
 
 Brukes som referanse for:
 
 - `WelcomeView`
-- fargevalg for Privat og En Ny Dag
+- fargevalg for Privat
 - kortlayout på startskjermen
 - generell stemning i appen
 

@@ -9,7 +9,6 @@ import { colors } from '@/src/constants/colors';
 
 const background = require('@/assets/images/welcome-background.webp');
 const privateIcon = require('@/assets/images/private-icon.png');
-const workIcon = require('@/assets/images/en-ny-dag-icon.png');
 
 function getGreeting(date = new Date()) {
   const hour = date.getHours();
@@ -36,13 +35,12 @@ export default function WelcomeScreen() {
         <View style={styles.header}>
           <Text accessibilityElementsHidden style={styles.sun}>☀︎</Text>
           <Text adjustsFontSizeToFit numberOfLines={1} style={styles.title}>{greeting}</Text>
-          <Text numberOfLines={2} style={styles.subtitle}>Hvilken kalender vil du se i dag?</Text>
+          <Text numberOfLines={2} style={styles.subtitle}>Dine private avtaler</Text>
         </View>
         <View style={styles.cards}>
           <CalendarChoiceCard title="Privat" accent={colors.private} softBackground={colors.privateSoft} icon={privateIcon} onPress={() => router.push('/calendar')} />
-          <CalendarChoiceCard title="En Ny Dag" accent={colors.work} softBackground={colors.workSoft} icon={workIcon} onPress={() => router.push('/work-lock')} />
         </View>
-        <Text style={styles.privacy}>Valget ditt lagres lokalt på telefonen</Text>
+        <Text style={styles.privacy}>Avtalene dine lagres lokalt på telefonen</Text>
       </SafeAreaView>
     </ImageBackground>
   );
@@ -57,6 +55,6 @@ const styles = StyleSheet.create({
   sun: { color: '#F1B542', fontSize: 52, lineHeight: 56, marginBottom: 12 },
   title: { color: colors.textPrimary, fontSize: 42, fontWeight: '600', letterSpacing: -1, textAlign: 'center' },
   subtitle: { color: colors.textSecondary, fontSize: 20, lineHeight: 27, marginTop: 10, textAlign: 'center' },
-  cards: { flexDirection: 'row', gap: 14, marginTop: 36 },
+  cards: { flexDirection: 'row', marginTop: 36 },
   privacy: { color: '#4B5563', fontSize: 14, fontWeight: '600', marginTop: 'auto', paddingBottom: 18, textAlign: 'center' },
 });

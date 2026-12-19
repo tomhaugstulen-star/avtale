@@ -17,7 +17,7 @@ export function ReminderSettingsCard({ settings, onChange }: ReminderProps) {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>Varslingstid</Text>
-      <Text style={styles.help}>Gjelder både Privat og En Ny Dag.</Text>
+      <Text style={styles.help}>Gjelder alle avtalene dine.</Text>
       <View style={styles.options}>
         {REMINDER_OPTIONS.map((option) => {
           const selected = settings.reminderMinutes === option.value;
@@ -75,30 +75,6 @@ export function ToggleSettingsCard({
           <Text style={styles.secondaryText}>{actionLabel}</Text>
         </Pressable>
       ) : null}
-    </View>
-  );
-}
-
-type PcSyncProps = {
-  disconnecting: boolean;
-  onDisconnect: () => void;
-};
-
-export function PcSyncSettingsCard({ disconnecting, onDisconnect }: PcSyncProps) {
-  return (
-    <View style={styles.card}>
-      <Text style={styles.title}>PC-synk</Text>
-      <Text style={styles.help}>Telefonen er koblet til en lokal PC.</Text>
-      <Pressable
-        accessibilityRole="button"
-        disabled={disconnecting}
-        onPress={onDisconnect}
-        style={[styles.dangerButton, disconnecting && styles.disabled]}
-      >
-        <Text style={styles.dangerText}>
-          {disconnecting ? 'Kobler fra …' : 'Koble fra PC'}
-        </Text>
-      </Pressable>
     </View>
   );
 }
@@ -162,7 +138,4 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
   },
-  dangerButton: { alignItems: 'center', marginTop: 16, padding: 12 },
-  dangerText: { color: '#B23636', fontSize: 17, fontWeight: '700' },
-  disabled: { opacity: 0.55 },
 });

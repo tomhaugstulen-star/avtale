@@ -10,10 +10,6 @@ import {
   getNotificationSettings,
   type NotificationSettings,
 } from '@/src/services/notificationSettings';
-import {
-  getWorkAppointments,
-  replaceWorkAppointments,
-} from '@/src/services/workAppointmentStorage';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => {
@@ -27,10 +23,6 @@ Notifications.setNotificationHandler({
   },
 });
 
-type ScheduleOptions = {
-  hideContent?: boolean;
-};
-
 async function hasPermission() {
   const settings = await Notifications.getPermissionsAsync();
   if (settings.granted) return true;
@@ -43,7 +35,6 @@ async function scheduleWithSettings(
   startDate: Date,
   settings: NotificationSettings,
   permissionGranted: boolean,
-  options: ScheduleOptions = {},
 ) {
   if (settings.reminderMinutes === null || !permissionGranted) return undefined;
   const triggerDate = new Date(startDate.getTime() - settings.reminderMinutes * 60_000);
@@ -53,7 +44,7 @@ async function scheduleWithSettings(
   return Notifications.scheduleNotificationAsync({
     content: {
       title: `Avtale om ${reminder}`,
-      body: options.hideContent ? 'En Ny Dag' : title,
+      body: title,
       ...(settings.soundEnabled ? { sound: 'default' as const } : {}),
     },
     trigger: {
@@ -66,11 +57,10 @@ async function scheduleWithSettings(
 export async function scheduleAppointmentNotification(
   title: string,
   startDate: Date,
-  options: ScheduleOptions = {},
 ) {
   const settings = await getNotificationSettings();
   const permissionGranted = settings.reminderMinutes !== null && await hasPermission();
-  return scheduleWithSettings(title, startDate, settings, permissionGranted, options);
+  return scheduleWithSettings(title, startDate, settings, permissionGranted);
 }
 
 export async function cancelAppointmentNotification(id?: string) {
@@ -95,7 +85,6 @@ async function rescheduleItems(
       new Date(item.startDate),
       settings,
       permissionGranted,
-      { hideContent: item.calendarType === 'work' },
     );
     updated.push({ ...item, notificationId });
   }
@@ -106,9 +95,7 @@ export async function rescheduleAllAppointmentNotifications() {
   const settings = await getNotificationSettings();
   const permissionGranted = settings.reminderMinutes !== null && await hasPermission();
   const privateItems = await getAppointments();
-  const workItems = await getWorkAppointments();
   await replaceAppointments(await rescheduleItems(privateItems, settings, permissionGranted));
-  await replaceWorkAppointments(await rescheduleItems(workItems, settings, permissionGranted));
 }
 
 export async function sendTestNotification(settings?: NotificationSettings) {
@@ -119,7 +106,7 @@ export async function sendTestNotification(settings?: NotificationSettings) {
 
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'Testvarsel fra Avtale',
+      title: 'Testvarsel fra Avtale Privat',
       body: activeSettings.soundEnabled
         ? 'Standard iPhone-lyd er valgt.'
         : 'Lydløs varsling er valgt.',

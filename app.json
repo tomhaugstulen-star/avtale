@@ -1,48 +1,32 @@
 {
   "expo": {
-    "name": "Avtale",
-    "slug": "avtale",
+    "name": "Avtale Privat",
+    "slug": "avtale-privat",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "scheme": "avtale",
+    "scheme": "avtale-privat",
     "icon": "./assets/icon.png",
     "plugins": [
       "expo-router",
-      "expo-notifications",
-      "expo-secure-store",
-      [
-        "expo-local-authentication",
-        {
-          "faceIDPermission": "Avtale bruker Face ID for å beskytte kalenderen En Ny Dag."
-        }
-      ]
+      "expo-notifications"
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "no.haugstulen.avtale",
+      "bundleIdentifier": "no.haugstulen.avtale.privat",
       "buildNumber": "1",
       "config": {
         "usesNonExemptEncryption": false
-      },
-      "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Avtale kobler til kalenderen på PC-en din når begge enhetene er på samme private nettverk.",
-        "NSAppTransportSecurity": {
-          "NSAllowsLocalNetworking": true
-        }
       }
     },
     "android": {
-      "package": "no.haugstulen.avtale"
+      "package": "no.haugstulen.avtale.privat"
     },
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "94aa3e33-3262-46f1-9021-17582be7d5ae"
-      }
+      "router": {}
     }
   }
 }

@@ -10,7 +10,7 @@ type Props = {
   appointments: Appointment[];
   accentColor: string;
   onNewAppointment: () => void;
-  onPressAppointment?: (appointment: Appointment) => void;
+  onPressAppointment: (appointment: Appointment) => void;
 };
 
 function isSameDay(value: string, date: Date) {
@@ -51,32 +51,22 @@ export function DayAppointmentsView({
             <Text style={styles.emptyText}>Du kan opprette en ny avtale med knappen under.</Text>
           </View>
         )}
-        renderItem={({ item }) => {
-          const imported = item.source === 'website';
-          const title = imported ? item.initials || 'Opptatt' : item.title;
-          const canOpen = !imported && Boolean(onPressAppointment);
-
-          return (
-            <Pressable
-              accessibilityRole={canOpen ? 'button' : undefined}
-              disabled={!canOpen}
-              onPress={() => onPressAppointment?.(item)}
-              style={({ pressed }) => [
-                styles.appointmentCard,
-                pressed && canOpen && styles.pressed,
-              ]}
-            >
-              <Text style={[styles.time, { color: accentColor }]}>
-                {formatTime(new Date(item.startDate))}
-              </Text>
-              <View style={styles.appointmentText}>
-                <Text numberOfLines={2} style={styles.title}>{title}</Text>
-                {imported ? <Text style={styles.source}>Importert fra PC</Text> : null}
-              </View>
-              {canOpen ? <Text style={[styles.chevron, { color: accentColor }]}>›</Text> : null}
-            </Pressable>
-          );
-        }}
+        renderItem={({ item }) => (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Rediger ${item.title}`}
+            onPress={() => onPressAppointment(item)}
+            style={({ pressed }) => [styles.appointmentCard, pressed && styles.pressed]}
+          >
+            <Text style={[styles.time, { color: accentColor }]}>
+              {formatTime(new Date(item.startDate))}
+            </Text>
+            <View style={styles.appointmentText}>
+              <Text numberOfLines={2} style={styles.title}>{item.title}</Text>
+            </View>
+            <Text style={[styles.chevron, { color: accentColor }]}>›</Text>
+          </Pressable>
+        )}
         showsVerticalScrollIndicator={false}
       />
 
@@ -106,7 +96,6 @@ const styles = StyleSheet.create({
   time: { fontSize: 18, fontWeight: '700', width: 62 },
   appointmentText: { flex: 1 },
   title: { color: colors.textPrimary, fontSize: 19, fontWeight: '600' },
-  source: { color: colors.textSecondary, fontSize: 13, marginTop: 3 },
   chevron: { fontSize: 30, marginLeft: 8 },
   primaryButton: { alignItems: 'center', borderRadius: 20, height: 58, justifyContent: 'center' },
   primaryText: { color: colors.white, fontSize: 20, fontWeight: '700' },

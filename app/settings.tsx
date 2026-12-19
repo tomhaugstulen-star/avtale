@@ -1,4 +1,3 @@
-import * as LocalAuthentication from 'expo-local-authentication';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,7 +5,6 @@ import { useRouter } from 'expo-router';
 
 import { HapticPressable as Pressable } from '@/src/components/HapticPressable';
 import {
-  PcSyncSettingsCard,
   ReminderSettingsCard,
   ToggleSettingsCard,
 } from '@/src/components/SettingsCards';
@@ -21,29 +19,21 @@ import {
   getNotificationSettings,
   saveNotificationSettings,
 } from '@/src/services/notificationSettings';
-import {
-  disconnectWorkCalendar,
-  getWorkSyncConnection,
-} from '@/src/services/workCalendarSync';
 
 export default function SettingsScreen() {
   const router = useRouter();
   const [settings, setSettings] = useState(DEFAULT_NOTIFICATION_SETTINGS);
   const [vibration, setVibration] = useState(true);
-  const [pcConnected, setPcConnected] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [disconnecting, setDisconnecting] = useState(false);
 
   useEffect(() => {
     Promise.all([
       getNotificationSettings(),
       readAppPreferences(),
-      getWorkSyncConnection(),
     ])
-      .then(([notification, preferences, connection]) => {
+      .then(([notification, preferences]) => {
         setSettings(notification);
         setVibration(preferences.vibration);
-        setPcConnected(Boolean(connection));
       })
       .catch(() => {
         Alert.alert('Kunne ikke lese innstillingene', 'Start appen på nytt og prøv igjen.');
@@ -77,38 +67,6 @@ export default function SettingsScreen() {
     }
   }
 
-  async function disconnectPc() {
-    if (disconnecting) return;
-    setDisconnecting(true);
-    try {
-      const result = await LocalAuthentication.authenticateAsync({
-        promptMessage: 'Koble fra PC',
-        fallbackLabel: 'Bruk kode',
-        cancelLabel: 'Avbryt',
-      });
-      if (!result.success) return;
-
-      await disconnectWorkCalendar();
-      setPcConnected(false);
-      Alert.alert('PC koblet fra', 'Importerte perioder og paringstoken er fjernet.');
-    } catch {
-      Alert.alert('Kunne ikke koble fra PC-en', 'Prøv igjen om et øyeblikk.');
-    } finally {
-      setDisconnecting(false);
-    }
-  }
-
-  function confirmDisconnect() {
-    Alert.alert(
-      'Koble fra PC?',
-      'Importerte Opptatt-perioder fjernes. Lokale avtaler beholdes.',
-      [
-        { text: 'Avbryt', style: 'cancel' },
-        { text: 'Koble fra', style: 'destructive', onPress: () => void disconnectPc() },
-      ],
-    );
-  }
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
@@ -135,15 +93,6 @@ export default function SettingsScreen() {
           value={vibration}
           onChange={setVibration}
         />
-        {pcConnected ? (
-          <PcSyncSettingsCard
-            disconnecting={disconnecting}
-            onDisconnect={confirmDisconnect}
-          />
-        ) : null}
-        <Text style={styles.note}>
-          En Ny Dag skjules i appveksleren og låses etter 2 minutter i bakgrunnen.
-        </Text>
       </ScrollView>
 
       <Pressable
@@ -167,7 +116,6 @@ const styles = StyleSheet.create({
   backText: { color: colors.private, fontSize: 40, lineHeight: 42 },
   title: { color: colors.textPrimary, fontSize: 25, fontWeight: '700' },
   content: { gap: 14, paddingBottom: 20, paddingTop: 20 },
-  note: { color: colors.textSecondary, fontSize: 14, textAlign: 'center' },
   saveButton: { alignItems: 'center', backgroundColor: colors.private, borderRadius: 20, height: 58, justifyContent: 'center' },
   saveText: { color: colors.white, fontSize: 19, fontWeight: '700' },
   disabled: { opacity: 0.55 },

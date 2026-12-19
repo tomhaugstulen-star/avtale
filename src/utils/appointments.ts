@@ -21,15 +21,6 @@ export function getMarkedDays(appointments: Appointment[]) {
   )];
 }
 
-export function getAppointmentsForDay(
-  appointments: Appointment[],
-  day: number,
-) {
-  return appointments.filter(
-    (appointment) => new Date(appointment.startDate).getDate() === day,
-  );
-}
-
 export function combineDateAndTime(date: Date, time: Date) {
   const result = new Date(date);
   result.setHours(time.getHours(), time.getMinutes(), 0, 0);
