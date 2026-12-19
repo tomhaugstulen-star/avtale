@@ -1,6 +1,6 @@
 # Teknisk plan – Avtale Privat
 
-- Expo SDK 57, React Native 0.86, TypeScript og Expo Router.
+- Expo SDK 58, React Native 0.88, TypeScript og Expo Router.
 - `app/`: ruter for start, kalender, dags- og årsliste, ny og redigert avtale samt innstillinger.
 - `src/components/`: delte UI-komponenter, inkludert native og web tidsvelgere.
 - `src/services/`: lokale avtaler, validering, varsler, innstillinger og haptikk.

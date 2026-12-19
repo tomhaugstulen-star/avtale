@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CalendarChoiceCard } from '@/src/components/CalendarChoiceCard';
@@ -27,7 +27,8 @@ export default function WelcomeScreen() {
   }, []);
 
   return (
-    <ImageBackground source={background} style={styles.background} resizeMode="cover">
+    <View style={styles.background}>
+      <Image source={background} style={styles.backgroundImage} resizeMode="cover" accessible={false} />
       <SafeAreaView style={styles.safeArea}>
         <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} style={styles.settingsButton}>
           <Text style={styles.settingsText}>Innstillinger</Text>
@@ -42,12 +43,13 @@ export default function WelcomeScreen() {
         </View>
         <Text style={styles.privacy}>Avtalene dine lagres lokalt på telefonen</Text>
       </SafeAreaView>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   background: { flex: 1 },
+  backgroundImage: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   safeArea: { flex: 1, paddingHorizontal: 18, paddingVertical: 14 },
   settingsButton: { alignSelf: 'flex-end', padding: 12 },
   settingsText: { color: colors.textPrimary, fontSize: 16, fontWeight: '700' },

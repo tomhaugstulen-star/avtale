@@ -13,7 +13,7 @@ En lokal iPhone-app for raske private avtaler. Denne varianten inneholder kun Pr
 
 ## Teknologi
 
-Expo SDK 57, React Native 0.86, TypeScript, Expo Router og Expo Notifications.
+Expo SDK 58, React Native 0.88, TypeScript, Expo Router og Expo Notifications.
 
 ## Utvikling
 

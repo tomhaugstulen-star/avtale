@@ -15,7 +15,13 @@ Separat app basert på versjon 1.0.0 av Avtale, fra `feature/local-calendar-sync
 - Tre tester av private lagringsdata: bestått.
 - Expo-konfigurasjon og eksport av iOS JavaScript-bundle: bestått.
 - 31 kildekode-/testfiler, ingen over 150 linjer; største fil 141 linjer.
-- npm audit: 28 rapporterte sårbarheter (10 moderate, 16 høye, 2 kritiske), identisk med utgangspunktet. Avhengighetsoppgraderinger er utenfor denne fasen og må vurderes separat før distribusjon.
+- Expo Doctor: 20/20 kontroller bestått.
+- Expo SDK 58.1.4, React Native 0.88.2 og React 19.3.0 etter Expo sin stabile SDK-matrise.
+- Generering av iOS-native prosjekt (prebuild uten CocoaPods) og JavaScript-eksport: bestått.
+- npm audit: 0 rapporterte sårbarheter i både produksjons- og utviklingsavhengigheter (før: 28 i produksjonskontrollen).
+
+### Midlertidig sikkerhetsrettelse
+`@expo/fingerprint` bruker en eldre `minimatch`-versjon. En avgrenset npm-override velger `minimatch@11.0.19` kun for dette byggeverktøyet, i stedet for å nedgradere Expo. iOS-fingerprint (hash og kilder) er identisk før og etter overstyringen. Expo Doctor og native prebuild består. Fjern overstyringen når Expo sin egen avhengighet er oppdatert, og kontroller audit og fingerprint på nytt.
 
 ## Før testing på enheten
 
